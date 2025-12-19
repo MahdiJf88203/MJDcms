@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+
+<body>
+    <div class="page-header">
+        <div class="header-content">
+            {% if logo_path %}
+            <div class="logo-container">
+                <img src="file://{{ logo_path }}" alt="Logo" class="logo">
+            </div>
+            {% endif %}
+            <div class="header-text">
+                <h1>{{ title }}</h1>
+                <div class="header-meta">
+                    <span class="date-label">تاریخ صدور:</span>
+                    <span class="date-value">{{ date }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="product-table">
+        <thead>
+            <tr>
+                <th class="col-img">تصویر</th>
+                <th class="col-name">نام محصول</th>
+                <th class="col-barcode">بارکد</th>
+                <th class="col-specs">مشخصات و سازگاری</th>
+                <th class="col-colors">رنگ‌ها</th>
+                <th class="col-price">قیمت (زیر ۱۰)</th>
+                <th class="col-price">قیمت (بالای ۱۰)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr class="product-row">
+                <td class="td-img">
+                    {% if product.image %}
+                    <img src="file://{{ product.image }}" alt="{{ product.name }}" class="product-img">
+                    {% else %}
+                    <div class="no-img">تصویر ندارد</div>
+                    {% endif %}
+                </td>
+                <td class="td-name">
+                    <div class="name-text">{{ product.name }}</div>
+                </td>
+                <td class="td-barcode"><code>{{ product.barcode }}</code></td>
+                <td class="td-specs">
+                    <div class="specs-text">{{ product.specifications|truncatewords:15 }}</div>
+                    {% if product.compatible %}
+                    <div class="compatible-text"><strong>سازگار با:</strong> {{ product.compatible }}</div>
+                    {% endif %}
+                </td>
+                <td class="td-colors">
+                    <span class="colors-pill">{{ product.colors }}</span>
+                </td>
+                <td class="td-price primary-price">{{ product.price_under_10 }}</td>
+                <td class="td-price secondary-price">{{ product.price_over_10 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div id="footer-template">
+        <div class="footer">
+            <div class="footer-line"></div>
+            <div class="footer-content">
+                <span class="company-name">MJD Laptop & Gadget Store</span>
+                <span class="page-number">صفحه <span class="pagenumber"></span> از <span class="pagecount"></span></span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
