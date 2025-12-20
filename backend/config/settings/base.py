@@ -4,6 +4,7 @@ Django settings for PIM project.
 import os
 from pathlib import Path
 from decouple import config
+import dj_database_url
 
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -73,6 +74,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
+import dj_database_url
+
 # Database
 DATABASES = {
     'default': {
@@ -84,6 +87,18 @@ DATABASES = {
         'PORT': config('DB_PORT', default='5432'),
     }
 }
+
+# Update database configuration from DATABASE_URL environment variable if available
+# This is standard for Render, Heroku, etc.
+if config('DATABASE_URL', default=None):
+    DATABASES['default'].update(dj_database_url.config(conn_max_age=600, ssl_require=True))
+
+# Parse database configuration from $DATABASE_URL
+if config('DATABASE_URL', default=None):
+    DATABASES['default'] = dj_database_url.config(
+        default=config('DATABASE_URL'),
+        conn_max_age=600
+    )
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
